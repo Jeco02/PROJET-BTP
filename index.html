@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETS DIIA SERVICES  - Leader du BTP en Afrique</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-yellow: #FDB913;
+            --dark-gray: #2C2C2C;
+            --steel-gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-yellow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--black);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--black);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section avec Image Réelle */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(253, 185, 19, 0.3) 0%, rgba(44, 44, 44, 0.5) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-yellow);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(253, 185, 19, 0.5);
+            background: #ffc933;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--steel-gray);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* Services Section avec Images */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .service-icon {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            font-size: 2.5rem;
+            color: var(--primary-yellow);
+            z-index: 1;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--black);
+        }
+
+        .service-card p {
+            color: var(--steel-gray);
+            line-height: 1.6;
+        }
+
+        /* About Section avec Image */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .about-image-container:hover .about-image {
+            transform: scale(1.1);
+        }
+
+        .about-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(253, 185, 19, 0.9), transparent);
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--steel-gray);
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(253, 185, 19, 0.3);
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            color: var(--primary-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--black);
+            font-size: 1.2rem;
+        }
+
+        /* Portfolio Section avec Images Réelles */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            height: 350px;
+            cursor: pointer;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.15);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 70%, transparent 100%);
+            padding: 2rem;
+            color: var(--white);
+            transform: translateY(70%);
+            transition: transform 0.4s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-overlay h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            color: var(--primary-yellow);
+        }
+
+        .portfolio-overlay p {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .portfolio-badge {
+            display: inline-block;
+            background: var(--primary-yellow);
+            color: var(--black);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        /* Team Section avec Photos */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 4px solid var(--primary-yellow);
+            box-shadow: 0 5px 15px rgba(253, 185, 19, 0.3);
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+            color: var(--black);
+            font-size: 1.3rem;
+        }
+
+        .team-member .role {
+            color: var(--primary-yellow);
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .team-member p {
+            color: var(--steel-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 3px rgba(253, 185, 19, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(253, 185, 19, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            color: var(--primary-yellow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-yellow);
+            margin-right: 1rem;
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-yellow);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--steel-gray);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            background: var(--light-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hard-hat"></i>
+                ETS <span>DIIA</span> SERVICES
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#equipe">Équipe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Bâtir avec qualité, durer dans le temps, vous satisfaire à chaque étape.</h1>
+            <center><p>ETS DIIA SERVICES – Votre partenaire BTP pour un avenir solide au Bénin.</p>
+            <a href="#contact" class="btn">Demander un Devis</a>
+            <a href="#realisations" class="btn btn-secondary" style="margin-left: 1rem;">Nos Réalisations</a>
+        </div>
+    </section>
+
+    <!-- Quick Intro -->
+    <section style="background: var(--light-gray); padding: 3rem 5%;">
+        <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Votre Partenaire BTP de Confiance</h2>
+            <p style="color: var(--steel-gray); max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+                Depuis 2024, DIIA SERVICES accompagne particuliers et entreprises dans leurs projets immobiliers. Grâce à une équipe dynamique et expérimentée, nous transformons chaque vision en solutions modernes, fiables et durables.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Nos Services</h2>
+        <p class="section-subtitle">Votre partenaire fiable pour louer, acheter, construire ou rénover.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://gandaimmobilier.com/wp-content/uploads/2025/03/maison-architecte-patte-oie-1.jpg');">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Location de maisons</h3>
+                    <p>Trouvez rapidement un logement adapté à vos attentes.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://walazouostorage.blob.core.windows.net/gallery/bj/00000140/d78549ad-3c31-4190-bd1e-96bd80da6c46_DETAILS_LISTING_v2_img1.jpg');">
+                    <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Vente de maisons</h3>
+                    <p>Des biens fiables et sécurisés, prêts à devenir votre futur patrimoine.</p>
+                </div>
+            </div>
+            <br>
+            
+            
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://www.goafricaonline.com/media/cache/resolve/w1200/uploads/media/cms/0004/70/664dc2bae3bd2-construction-de-maison-au-benin.jpg');">
+                    <div class="service-icon"><i class="fas fa-road"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Construction de maisons</h3>
+                    <p>Des projets bâtis avec qualité, durabilité et professionnalisme.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.archidvisor.com/v7/_archi_/achievements/5e1f4c14903ad8420c381f93/5e1f4c341c675.jpg?&width=1800&v=2');">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Réaménagement & rénovation</h3>
+                    <p>Redonnez vie à vos espaces grâce à nos solutions modernes et efficaces.</p>
+                </div>
+            </div>
+            
+            
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">250+</div>
+                <div class="stat-label">Projets Réalisés</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2+</div>
+                <div class="stat-label">Années d'Expérience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Villes d'Intervention</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Collaborateurs</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="apropos" class="bg-pattern">
+        <h2 class="section-title">À Propos de Nous</h2>
+        <p class="section-subtitle">Au Bénin, nous bâtissons l’avenir du continent.</p>
+        
+        <div class="about-content">
+            <div class="about-image-container">
+                <div class="about-image"></div>
+                <div class="about-overlay">
+                    <h3 style="color: white; margin: 0;">2+ ans d'excellence</h3>
+                    <p style="margin: 0;">Plus de 250 projets réussis</p>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Notre Histoire</h3>
+                <p>
+                  Créée en 2024 et enregistrée sous le N°RCCM RB/ABC/24A 114067, DIIA SERVICES est une entreprise béninoise née de la volonté de proposer des solutions immobilières modernes, fiables et accessibles. Dès son lancement, elle réunit une équipe dynamique et expérimentée, déterminée à répondre efficacement aux besoins des particuliers et des entreprises dans un marché en pleine évolution. Grâce à son professionnalisme et à la qualité de ses interventions, DIIA SERVICES s’est rapidement positionnée comme un partenaire de confiance dans la location, la vente, la construction ainsi que le réaménagement et la rénovation de bâtiments.
+                </p>
+                
+                <h3 style="margin-top: 2rem;">Notre Mission</h3>
+                <p>
+                    La mission de DIIA SERVICES est d’accompagner ses clients à chaque étape de leur projet immobilier en offrant des services de haute qualité, durables et parfaitement adaptés à leurs besoins. Qu’il s’agisse de trouver un logement, de bâtir une maison, d’acheter un bien ou de rénover un espace, l’entreprise met un point d’honneur à garantir satisfaction, sécurité et transparence. Notre objectif est de construire des solutions immobilières solides et durables, tout en contribuant au développement du secteur immobilier au Bénin.
+                </p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 4rem; margin-bottom: 2rem; font-size: 2rem;">Nos Valeurs</h3>
+        <div class="values-grid">
+            <div class="value-item">
+                <i class="fas fa-award"></i>
+                <h4>Excellence</h4>
+                <p>Qualité irréprochable dans chaque réalisation</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>Technologies modernes et solutions durables</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Sécurité</h4>
+                <p>Protection maximale de nos équipes et clients</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-heart"></i>
+                <h4>Engagement</h4>
+                <p>Responsabilité sociale et environnementale</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="realisations">
+        <h2 class="section-title">Nos Réalisations</h2>
+        <p class="section-subtitle">Des projets emblématiques à travers le Bénin</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Tour Horizon - Abidjan</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Côte d'Ivoire | 2023</p>
+                    <p>Immeuble de bureaux de 18 étages - Construction complète</p>
+                    <span class="portfolio-badge">CONSTRUCTION</span>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Autoroute Cotonou-Porto-Novo</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bénin | 2022</p>
+                    <p>45 km d'autoroute à 2x3 voies - Travaux publics</p>
+                    <span class="portfolio-badge">TRAVAUX PUBLICS</span>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Centre Hospitalier Universitaire</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Sénégal | 2023</p>
+                    <p>Complexe hospitalier moderne - 300 lits</p>
+                    <span class="portfolio-badge">SANTÉ</span>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Résidence Les Palmiers</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Ghana | 2022</p>
+                    <p>120 logements standing - Promotion immobilière</p>
+                    <span class="portfolio-badge">RÉSIDENTIEL</span>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Université Technologique</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Cameroun | 2021</p>
+                    <p>Campus universitaire - 5000 étudiants</p>
+                    <span class="portfolio-badge">ÉDUCATION</span>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image" style="background-image: url('https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=800&q=80');"></div>
+                <div class="portfolio-overlay">
+                    <h3>Pont du Fleuve Niger</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Mali | 2023</p>
+                    <p>Pont suspendu de 800m - Génie civil</p>
+                    <span class="portfolio-badge">INFRASTRUCTURE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipe" class="bg-pattern">
+        <h2 class="section-title">Notre Équipe</h2>
+        <p class="section-subtitle">Des professionnels passionnés et expérimentés à votre service</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-photo">
+                    <img src="1.jpeg" alt="Amadou DIALLO">
+                </div>
+                <h3>DAHOUI I.I. Augustin</h3>
+                <div class="role">Président Directeur Général</div>
+                <p>Ingénieur civil, 20 ans d'expérience dans le BTP africain</p>
+            </div>
+             <div class="team-member">
+                <div class="team-photo">
+                    <img src="2.png" alt="Kofi MENSAH">
+                </div>
+                <h3>OUSMANE Martine</h3>
+                <div class="role">Personnel d’encadrement</div>
+                <p>Plus de 10ans d'expérience</p>
+            </div>
+
+            <div class="team-member">
+                <div class="team-photo">
+                    <img src="3.png" alt="Fatou NDIAYE">
+                </div>
+                <h3>ADAM Chacour</h3>
+                <div class="role">Développeur </div>
+                <p>Plus de 3ans d'expérience</p>
+            </div>
+
+           
+
+            
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contactez-Nous</h2>
+        <p class="section-subtitle">Parlons de votre projet - Devis gratuit sous 48h</p>
+        
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem;">Envoyez-nous un message</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="name">Nom Complet *</label>
+                        <input type="text" id="name" name="name" required placeholder="Votre nom complet">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+229 XX XX XX XX XX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project">Type de Projet</label>
+                        <input type="text" id="project" name="project" placeholder="Ex: Construction villa, Route, Rénovation...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Votre Message *</label>
+                        <textarea id="message" name="message" required placeholder="Décrivez-nous votre projet en détail..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Envoyer le Message
+                    </button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Informations de Contact</h3>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Adresse</strong><br>
+                        Le cabinet DIIA SRVICES <br>
+                        est situé à Calavi/Agassa-godomey,<br>
+                        Maison DAHOUI <br>
+                        
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Téléphone</strong><br>
+                        +229 01 61 64 13 53 <br>
+                        +229 01 58 71 71 00
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong><br>
+                        +229 01 61 64 13 53<br>
+                        <small>Disponible 24h/24</small>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        diiaservicees@gmail.com<br>
+                       
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horaires</strong><br>
+                        Lundi - Vendredi : 7h30 - 18h00<br>
+                        Samedi : 8h00 - 13h00
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>DIIA SERVICES </h3>
+                <p>Votre partenaire BTP pour un avenir solide au Bénin..</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Nos Services</h3>
+                <ul>
+                    <li><a href="#services">Location de maisons</a></li>
+                    <li><a href="#services">Vente de maisons</a></li>
+                    <li><a href="#services">Construction de maisons</a></li>
+                    <li><a href="#services">Réaménagement & rénovation</a></li>
+                    
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#realisations">Nos Réalisations</a></li>
+                    <li><a href="#equipe">Notre Équipe</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Carrières</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Certifications</h3>
+                <p><i class="fas fa-check-circle" style="color: var(--primary-yellow);"></i> Créée en 2024 et enregistrée sous le N°RCCM RB/ABC/24A 114067</p>
+                
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 DIIA SERVICES. Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);">Mentions Légales</a> | <a href="#" style="color: var(--primary-yellow);">Politique de Confidentialité</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Merci pour votre message !\n\nNotre équipe vous contactera dans les 24h.\n\nÀ très bientôt ! 🏗️');
+            e.target.reset();
+        });
+
+        // Navbar background on scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.15)';
+            } else {
+                nav.style.background = 'var(--white)';
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const finalValue = stat.textContent;
+                        const numericValue = parseInt(finalValue);
+                        let currentValue = 0;
+                        const increment = numericValue / 50;
+                        
+                        const counter = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= numericValue) {
+                                stat.textContent = finalValue;
+                                clearInterval(counter);
+                            } else {
+                                stat.textContent = Math.floor(currentValue) + (finalValue.includes('+') ? '+' : '');
+                            }
+                        }, 30);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {0
+            statsObserver.observe(statsSection);
+        }
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
